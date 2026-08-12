@@ -147,8 +147,8 @@ class reservation_manager_configurator {
   /// @param fraction Fraction of NUMA region memory capacity to reserve.
   builder_reference& set_reservation_fraction_per_numa_region(double fraction);
 
-  /// \brief set the function that takes in the numa node id and create cpu memory resource
-  /// @param mr_fn Function to create CPU memory resource.
+  /// \brief set the function that takes in the numa node id and create host memory resource
+  /// @param mr_fn Function to create host memory resource.
   builder_reference& set_host_memory_resource_factory(DeviceMemoryResourceFactoryFn mr_fn);
 
   /// \brief override whether default host pinned memory allocations are portable across GPUs.
