@@ -178,7 +178,7 @@ enum class PciePathType {
  *
  * Example usage:
  * @code
- * cucascade::memory:topology_discovery discovery;
+ * cucascade::memory::topology_discovery discovery;
  * if (discovery.discover()) {
  *     auto topology = discovery.get_topology();
  * }
