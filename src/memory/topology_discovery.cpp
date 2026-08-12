@@ -33,6 +33,26 @@ namespace fs = std::filesystem;
 
 namespace cucascade::memory {
 
+namespace detail {
+
+/**
+ * @brief Parse a sysfs numa_node string into a NUMA node id.
+ *
+ * Returns -1 when the string is empty or cannot be parsed, matching the sysfs
+ * convention that an unknown/unsupported NUMA affinity is represented as -1.
+ */
+int parse_numa_node_string(std::string const& str)
+{
+  if (str.empty()) { return -1; }
+  try {
+    return std::stoi(str);
+  } catch (std::exception const&) {
+    return -1;
+  }
+}
+
+}  // namespace detail
+
 namespace {
 /**
  * @brief Network device with topology information.
@@ -382,12 +402,11 @@ PciePathType get_pcie_path_type(std::string const& gpu_pci_id, std::string const
   std::string nic_norm = normalize_pci_bus_id(nic_pci_id);
 
   // Read NUMA nodes
-  int gpu_numa = -1, nic_numa = -1;
   std::string gpu_numa_str = read_file_content("/sys/bus/pci/devices/" + gpu_norm + "/numa_node");
   std::string nic_numa_str = read_file_content("/sys/bus/pci/devices/" + nic_norm + "/numa_node");
 
-  if (!gpu_numa_str.empty()) { gpu_numa = std::stoi(gpu_numa_str); }
-  if (!nic_numa_str.empty()) { nic_numa = std::stoi(nic_numa_str); }
+  int gpu_numa = detail::parse_numa_node_string(gpu_numa_str);
+  int nic_numa = detail::parse_numa_node_string(nic_numa_str);
 
   // If different NUMA nodes, it's a SYS connection
   if (gpu_numa != nic_numa && gpu_numa >= 0 && nic_numa >= 0) { return PciePathType::SYS; }
@@ -567,7 +586,7 @@ std::vector<NetworkDeviceWithTopology> discover_network_devices_with_topology(
       // Get device's NUMA node and PCI bus ID
       std::string numa_path = entry.path().string() + "/device/numa_node";
       std::string numa_str  = read_file_content(numa_path);
-      dev.numa_node         = numa_str.empty() ? -1 : std::stoi(numa_str);
+      dev.numa_node         = detail::parse_numa_node_string(numa_str);
       dev.pci_bus_id        = get_pci_bus_id_from_device(entry.path().string());
 
       devices.push_back(dev);
@@ -597,7 +616,7 @@ std::vector<storage_device_info> discover_storage_devices_with_topology()
       // Get device's NUMA node and PCI bus ID
       std::string numa_path = entry.path().string() + "/device/numa_node";
       std::string numa_str  = read_file_content(numa_path);
-      dev.numa_node         = numa_str.empty() ? -1 : std::stoi(numa_str);
+      dev.numa_node         = detail::parse_numa_node_string(numa_str);
       dev.pci_bus_id        = get_pci_bus_id_from_device(entry.path().string());
 
       devices.push_back(dev);
