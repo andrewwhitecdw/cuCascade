@@ -563,7 +563,6 @@ SCENARIO("Host Reservation", "[memory_space][host_reservation]")
 
     WHEN("allocation made fits inside reservation")
     {
-      rmm::cuda_stream stream;
       auto free_memory_before = mr->get_available_memory();
       auto blocks             = mr->allocate_multiple_blocks(small_allocation, reservation.get());
 
@@ -586,7 +585,6 @@ SCENARIO("Host Reservation", "[memory_space][host_reservation]")
 
     WHEN("reservation is freed before allocation")
     {
-      rmm::cuda_stream stream;
       auto free_memory_before = mr->get_available_memory();
       auto blocks             = mr->allocate_multiple_blocks(small_allocation, reservation.get());
       reservation.reset();
