@@ -53,30 +53,35 @@ namespace test {
 inline std::shared_ptr<memory::memory_space> make_mock_memory_space(memory::Tier tier,
                                                                     size_t device_id = 0)
 {
-  if (tier == memory::Tier::GPU) {
-    memory::gpu_memory_space_config config;
-    config.device_id       = static_cast<int>(device_id);
-    config.memory_capacity = 1024 * 1024 * 1024;
-    config.mr_factory_fn   = [](int, size_t) {
-      return cuda::mr::any_resource<cuda::mr::device_accessible>{rmm::mr::cuda_memory_resource{}};
-    };
-    return std::make_shared<memory::memory_space>(config);
-  } else if (tier == memory::Tier::HOST) {
-    memory::host_memory_space_config config;
-    config.numa_id              = device_id;
-    config.memory_capacity      = 1024 * 1024 * 1024;
-    config.initial_number_pools = 0;
-    config.mr_factory_fn        = [](int, size_t) {
-      return cuda::mr::any_resource<cuda::mr::device_accessible>{
-        cucascade::memory::numa_region_pinned_host_memory_resource{-1}};
-    };
-    return std::make_shared<memory::memory_space>(config);
-  } else if (tier == memory::Tier::DISK) {
-    return std::make_shared<memory::memory_space>(
-      memory::disk_memory_space_config{static_cast<int>(device_id), 1024 * 1024 * 1024, "/tmp"});
-  } else {
-    throw std::invalid_argument("Unsupported tier for mock memory space");
+  constexpr size_t mock_capacity = 1024 * 1024 * 1024;
+
+  switch (tier) {
+    case memory::Tier::GPU: {
+      memory::gpu_memory_space_config config;
+      config.device_id       = static_cast<int>(device_id);
+      config.memory_capacity = mock_capacity;
+      config.mr_factory_fn   = [](int, size_t) {
+        return cuda::mr::any_resource<cuda::mr::device_accessible>{rmm::mr::cuda_memory_resource{}};
+      };
+      return std::make_shared<memory::memory_space>(config);
+    }
+    case memory::Tier::HOST: {
+      memory::host_memory_space_config config;
+      config.numa_id              = device_id;
+      config.memory_capacity      = mock_capacity;
+      config.initial_number_pools = 0;
+      config.mr_factory_fn        = [](int, size_t) {
+        return cuda::mr::any_resource<cuda::mr::device_accessible>{
+          cucascade::memory::numa_region_pinned_host_memory_resource{-1}};
+      };
+      return std::make_shared<memory::memory_space>(config);
+    }
+    case memory::Tier::DISK:
+      return std::make_shared<memory::memory_space>(
+        memory::disk_memory_space_config{static_cast<int>(device_id), mock_capacity, "/tmp"});
   }
+
+  throw std::invalid_argument("Unsupported tier for mock memory space");
 }
 
 /**
