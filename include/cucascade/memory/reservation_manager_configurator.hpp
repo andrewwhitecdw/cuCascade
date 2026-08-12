@@ -250,7 +250,7 @@ class reservation_manager_configurator {
   std::optional<std::size_t> block_size;
   std::optional<std::size_t> initial_block_count;
   std::pair<double, double> downgrade_fractions_per_numa_region_{0.85, 0.65};
-  fraction_or_size _cpu_reservation{0.85};  // 75% limit per NUMA node by default
+  fraction_or_size _cpu_reservation{0.85};  // 85% limit per NUMA node by default
   mutable DeviceMemoryResourceFactoryFn _cpu_mr_fn{};
   std::optional<bool> _host_memory_portability;
 
