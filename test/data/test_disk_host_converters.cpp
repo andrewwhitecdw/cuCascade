@@ -83,27 +83,27 @@ void round_trip_test(std::unique_ptr<cudf::table> original_table)
 
   // Create GPU representation from the original table
   auto gpu_rep = std::make_unique<gpu_table_representation>(
-    std::move(original_table), *gpu_space, rmm::cuda_stream_view{});
+    std::move(original_table), *gpu_space, stream);
 
   // GPU -> host_data
   auto host_rep =
-    registry.convert<host_data_representation>(*gpu_rep, host_space.get(), shared_stream());
+    registry.convert<host_data_representation>(*gpu_rep, host_space.get(), stream);
 
   // host_data -> disk
   auto disk_rep =
-    registry.convert<disk_data_representation>(*host_rep, disk_space.get(), shared_stream());
+    registry.convert<disk_data_representation>(*host_rep, disk_space.get(), stream);
 
   // disk -> host_data
   auto host_rep2 =
-    registry.convert<host_data_representation>(*disk_rep, host_space.get(), shared_stream());
+    registry.convert<host_data_representation>(*disk_rep, host_space.get(), stream);
 
   // host_data -> GPU
   auto gpu_rep2 =
-    registry.convert<gpu_table_representation>(*host_rep2, gpu_space.get(), shared_stream());
+    registry.convert<gpu_table_representation>(*host_rep2, gpu_space.get(), stream);
 
   // Compare original (from gpu_rep) with round-tripped
   test::expect_cudf_tables_equal_on_stream(
-    gpu_rep->get_table_view(), gpu_rep2->get_table_view(), shared_stream());
+    gpu_rep->get_table_view(), gpu_rep2->get_table_view(), stream);
 }
 
 /// Create a simple column of the given type with uninitialized data.
