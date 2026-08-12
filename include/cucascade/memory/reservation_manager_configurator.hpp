@@ -50,7 +50,7 @@ namespace memory {
  * reservation_manager_config_builder builder;
  * builder.set_number_of_gpus(2)
  *        .set_gpu_usage_limit(2UL << 30)
- *        .set_reservation_limit_ratio_per_gpu(0.8)
+ *        .set_reservation_fraction_per_gpu(0.8)
  *        .use_numa_id_as_host_id()
  *        .set_per_numa_region_capacity(8UL << 30)
  *        .set_gpu_memory_resource_factory(custom_gpu_factory)
