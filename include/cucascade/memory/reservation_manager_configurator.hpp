@@ -37,7 +37,7 @@ namespace memory {
 //===----------------------------------------------------------------------===//
 
 /**
- * @class reservation_manager_config_builder
+ * @class reservation_manager_configurator
  * @brief Builder class for configuring memory reservation manager settings.
  *
  * This class provides a fluent interface to configure GPU and CPU memory reservation
