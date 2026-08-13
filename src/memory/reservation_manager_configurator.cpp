@@ -84,6 +84,7 @@ builder_reference& reservation_manager_configurator::set_downgrade_fractions_per
 {
   assert(start > 0.0 && start <= 1.0 && "Start fraction must be in (0.0, 1.0]");
   assert(end > 0.0 && end <= 1.0 && "End fraction must be in (0.0, 1.0]");
+  assert(start <= end && "Start fraction must be less than or equal to end fraction");
   downgrade_fractions_per_gpu_ = {start, end};
   return *this;
 }
@@ -138,6 +139,7 @@ builder_reference& reservation_manager_configurator::set_downgrade_fractions_per
 {
   assert(start > 0.0 && start <= 1.0 && "Start fraction must be in (0.0, 1.0]");
   assert(end > 0.0 && end <= 1.0 && "End fraction must be in (0.0, 1.0]");
+  assert(start <= end && "Start fraction must be less than or equal to end fraction");
   downgrade_fractions_per_numa_region_ = {start, end};
   return *this;
 }
