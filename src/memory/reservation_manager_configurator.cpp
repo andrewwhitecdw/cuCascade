@@ -216,7 +216,7 @@ std::vector<memory_space_config> reservation_manager_configurator::build(
   bool const make_host_portable = _host_memory_portability.value_or(gpus_info.size() > 1);
 
   std::vector<memory_space_config> configs;
-  for (auto& info : gpus_info) {
+  for (const auto& info : gpus_info) {
     gpu_memory_space_config config;
     config.device_id       = info.space_id;
     config.memory_capacity = _gpu_capacity.get_capacity(info.gpu_capacity);
@@ -257,7 +257,7 @@ std::vector<memory_space_config> reservation_manager_configurator::build(
              : bytes / numa_region_infos.size();
   };
 
-  for (auto& info : numa_region_infos) {
+  for (const auto& info : numa_region_infos) {
     size_t const per_numa_region_capacity = numa_region_capacity_of(info);
 
     host_memory_space_config config;
@@ -281,7 +281,7 @@ std::vector<memory_space_config> reservation_manager_configurator::build(
     configs.emplace_back(config);
   }
 
-  for (auto dinfo : _disk_mounting_points) {
+  for (const auto& dinfo : _disk_mounting_points) {
     disk_memory_space_config config;
     config.disk_id         = std::get<int>(dinfo);
     config.mount_paths     = std::get<std::string>(dinfo);
