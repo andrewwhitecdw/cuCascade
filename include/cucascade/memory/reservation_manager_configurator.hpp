@@ -37,8 +37,8 @@ namespace memory {
 //===----------------------------------------------------------------------===//
 
 /**
- * @class reservation_manager_config_builder
- * @brief Builder class for configuring memory reservation manager settings.
+ * @class reservation_manager_configurator
+ * @brief Configurator class for configuring memory reservation manager settings.
  *
  * This class provides a fluent interface to configure GPU and CPU memory reservation
  * parameters, including device selection, memory limits, reservation ratios, and
@@ -47,7 +47,7 @@ namespace memory {
  *
  * Usage example:
  * @code
- * reservation_manager_config_builder builder;
+ * reservation_manager_configurator builder;
  * builder.set_number_of_gpus(2)
  *        .set_gpu_usage_limit(2UL << 30)
  *        .set_reservation_limit_ratio_per_gpu(0.8)
