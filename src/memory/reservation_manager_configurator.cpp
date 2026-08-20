@@ -40,14 +40,14 @@ using builder_reference = reservation_manager_configurator::builder_reference;
 
 builder_reference& reservation_manager_configurator::set_number_of_gpus(std::size_t n_gpus)
 {
-  assert(n_gpus > 0 && "Number of GPUs must be positive");
+  // 0 is a sentinel value that means "use all discovered GPUs" in extract_gpu_ids().
   _gpu_ids_or_num_gpus = n_gpus;
   return *this;
 }
 
 builder_reference& reservation_manager_configurator::set_gpu_ids(const std::vector<int>& gpu_ids)
 {
-  assert(!gpu_ids.empty() && "GPU IDs vector must not be empty");
+  // An empty vector is a sentinel that means "use all discovered GPUs" in extract_gpu_ids().
   _gpu_ids_or_num_gpus = gpu_ids;
   return *this;
 }
