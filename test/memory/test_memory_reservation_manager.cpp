@@ -218,7 +218,7 @@ SCENARIO("multi-reservation memory_resource mismatch", "[memory_space]")
   const size_t small_alloc_size = res_size / 2;        // 512KB
   const size_t large_alloc_size = res_size * 2;        // 2MB
 
-  GIVEN("Two reservations of 1MB each on different on different streams")
+  GIVEN("Two reservations of 1MB each on different streams")
   {
     auto res1 = manager->request_reservation(specific_memory_space{Tier::GPU, 0}, res_size);
     auto res2 = manager->request_reservation(specific_memory_space{Tier::GPU, 0}, res_size);
