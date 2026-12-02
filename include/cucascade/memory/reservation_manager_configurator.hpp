@@ -160,8 +160,10 @@ class reservation_manager_configurator {
 
   // --- disk settings ---
 
-  /// \brief set the function that takes in the numa node id and create cpu memory resource
-  /// @param mr_fn Function to create CPU memory resource.
+  /// \brief set a disk mounting point
+  /// @param uuid Disk UUID.
+  /// @param capacity Disk capacity in bytes.
+  /// @param mounting_point Disk mounting point path.
   builder_reference& set_disk_mounting_point(int uuid,
                                              std::size_t capacity,
                                              std::string mounting_point);
