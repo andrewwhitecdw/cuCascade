@@ -231,9 +231,9 @@ SCENARIO("multi-reservation memory_resource mismatch", "[memory_space]")
 
     WHEN("releasing allocation from a different memory resource")
     {
-      auto upstrem_leftover = mr->get_available_memory();
-      REQUIRE(mr->get_available_memory(stream1) == upstrem_leftover + res_size);
-      REQUIRE(mr->get_available_memory(stream2) == upstrem_leftover + res_size);
+      auto upstream_leftover = mr->get_available_memory();
+      REQUIRE(mr->get_available_memory(stream1) == upstream_leftover + res_size);
+      REQUIRE(mr->get_available_memory(stream2) == upstream_leftover + res_size);
       auto* buff1 = mr->allocate(stream1, small_alloc_size, alignof(std::max_align_t));
       REQUIRE(mr->get_allocated_bytes(stream1) == small_alloc_size);
       REQUIRE(mr->get_available_memory(stream1) ==
