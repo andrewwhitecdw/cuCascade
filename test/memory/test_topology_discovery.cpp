@@ -35,6 +35,7 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -44,12 +45,17 @@ namespace {
 struct ScopedEnvVar {
   explicit ScopedEnvVar(std::string name, std::string value) : name_(std::move(name))
   {
+    if (name_.empty()) {
+      throw std::invalid_argument("ScopedEnvVar name cannot be empty");
+    }
     const char* existing = std::getenv(name_.c_str());
     if (existing) {
       had_value_ = true;
       old_value_ = existing;
     }
-    setenv(name_.c_str(), value.c_str(), 1);
+    if (setenv(name_.c_str(), value.c_str(), 1) != 0) {
+      throw std::runtime_error("ScopedEnvVar setenv failed");
+    }
   }
 
   ~ScopedEnvVar()
@@ -289,4 +295,9 @@ TEST_CASE("Topology Discovery rejects overflow CUDA_VISIBLE_DEVICES", "[hw_topol
   topology_discovery discovery;
   REQUIRE_THROWS_WITH(discovery.discover(),
                       "Invalid numeric CUDA_VISIBLE_DEVICES entry: 999999999999999999999999999999");
+}
+
+TEST_CASE("ScopedEnvVar rejects empty variable names", "[hw_topology]")
+{
+  REQUIRE_THROWS_AS(ScopedEnvVar("", "value"), std::invalid_argument);
 }
