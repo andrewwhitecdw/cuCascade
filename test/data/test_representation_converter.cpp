@@ -400,7 +400,7 @@ TEST_CASE("Built-in GPU to HOST conversion works", "[representation_converter][b
   auto table = create_simple_cudf_table(50, 2, gpu_space->get_default_allocator(), stream.view());
   gpu_table_representation gpu_repr(std::make_unique<cudf::table>(std::move(table)),
                                     *const_cast<memory::memory_space*>(gpu_space),
-                                    rmm::cuda_stream_view{});
+                                    stream.view());
 
   auto host_result =
     registry.convert<host_data_packed_representation>(gpu_repr, host_space, stream);
