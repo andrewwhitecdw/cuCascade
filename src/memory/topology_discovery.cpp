@@ -553,11 +553,14 @@ std::vector<NetworkDeviceWithTopology> discover_network_devices_with_topology(
     for (auto const& entry : fs::directory_iterator(ib_path)) {
       if (!entry.is_directory()) { continue; }
 
-      if (verification <= NetworkDeviceVerification::EXISTS_ACTIVE) {
+      // Only EXISTS_ACTIVE and EXISTS_ACTIVE_IP require an active port and uverbs device.
+      if (verification == NetworkDeviceVerification::EXISTS_ACTIVE ||
+          verification == NetworkDeviceVerification::EXISTS_ACTIVE_IP) {
         if (!has_active_port(entry.path().string())) { continue; }
         if (!has_uverbs_device(entry.path().string())) { continue; }
       }
-      if (verification <= NetworkDeviceVerification::EXISTS_ACTIVE_IP) {
+      // Only EXISTS_ACTIVE_IP requires a net interface with an IP address.
+      if (verification == NetworkDeviceVerification::EXISTS_ACTIVE_IP) {
         if (!has_net_interface_with_ip(entry.path().string())) { continue; }
       }
 
