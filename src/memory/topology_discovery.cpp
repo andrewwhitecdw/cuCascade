@@ -222,7 +222,7 @@ std::vector<size_t> resolve_visible_gpu_indices(
       size_t idx = 0;
       try {
         idx = static_cast<size_t>(std::stoul(token));
-      } catch (std::exception const& e) {
+      } catch (std::exception const&) {
         throw std::invalid_argument("Invalid numeric CUDA_VISIBLE_DEVICES entry: " + token);
       }
       if (idx < nvml_gpus.size()) {
