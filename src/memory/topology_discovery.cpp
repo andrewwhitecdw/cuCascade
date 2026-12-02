@@ -869,7 +869,7 @@ bool topology_discovery::discover(NetworkDeviceVerification net_verification)
   topology.hostname            = get_hostname();
   topology.numa_nodes          = discover_numa_nodes();
   topology.num_numa_nodes      = static_cast<int>(topology.numa_nodes.size());
-  topology.num_gpus            = device_count;
+  // num_gpus is assigned below after CUDA_VISIBLE_DEVICES filtering.
   topology.num_network_devices = static_cast<int>(network_devices_with_topology.size());
 
   // Convert network devices to public format
