@@ -170,9 +170,11 @@ TEST_CASE("io_worker lets owner safely free task-referenced state after shutdown
     });
 
     // Mimic an owner that wants to safely free the buffer: shutdown_and_join
-    // first, then drop the buffer. The future-get isn't strictly required for
-    // ordering (shutdown_and_join already waits), but mirrors real usage.
+    // must return only after the task has finished touching the buffer. The
+    // future-get is not required for ordering, but mirrors real usage.
     worker.shutdown_and_join();
+    REQUIRE(task_ran_to_completion.load() == true);
+    REQUIRE(buffer->load() == 123);
     fut.get();
   }
 
