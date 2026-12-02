@@ -92,8 +92,9 @@ class reservation_manager_configurator {
   /// @param fraction Fraction of GPU memory capacity to reserve.
   builder_reference& set_reservation_fraction_per_gpu(double fraction);
 
-  /// \brief set reservation limit ratio per GPU
-  /// @param fraction Fraction of GPU memory capacity to reserve.
+  /// \brief set the downgrade trigger and stop fractions per GPU
+  /// @param start Fraction of GPU capacity at which downgrading starts.
+  /// @param end Fraction of GPU capacity at which downgrading stops.
   builder_reference& set_downgrade_fractions_per_gpu(double start, double end);
 
   builder_reference& track_reservation_per_stream(bool enable);
